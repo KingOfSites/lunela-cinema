@@ -1,0 +1,77 @@
+/* Lunela · site cinematográfico (complementa base.css) */
+
+/* ---------- Carregamento ---------- */
+.loader{gap:14px;color:var(--ouro-claro)}
+.loader-marca{font-family:"Cormorant Garamond",serif;font-weight:700;letter-spacing:.34em;font-size:15px;color:var(--ouro);padding-left:.34em}
+.loader-pct{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1;display:flex;align-items:flex-start;color:var(--ouro-luz)}
+.loader-pct b{font-size:clamp(84px,16vw,150px);font-weight:600;font-variant-numeric:tabular-nums;min-width:1.1ch;text-align:center}
+.loader-pct i{font-style:italic;font-size:clamp(26px,4vw,40px);margin-top:.5em;color:var(--ouro)}
+.loader-line{width:min(260px,60vw)}
+.loader-line span{transition:transform .25s ease-out}
+.loader-sub{opacity:1;letter-spacing:.2em;font-size:12px}
+
+/* ---------- Hero: filme no canvas ---------- */
+.cine{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#12070B;color:var(--creme)}
+#filme{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cine-vinheta{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(18,7,11,.78) 0%,rgba(18,7,11,.35) 38%,transparent 62%),
+    linear-gradient(180deg,rgba(18,7,11,.55) 0%,transparent 22%,transparent 62%,rgba(18,7,11,.8) 100%)}
+.caps{position:absolute;inset:0;pointer-events:none}
+.cap{position:absolute;left:max(22px,calc((100vw - 1160px)/2 + 22px));right:22px;bottom:16vh;max-width:760px;visibility:hidden;opacity:0;will-change:transform,opacity}
+.cap-num{display:inline-flex;align-items:center;gap:12px;color:var(--ouro-claro);letter-spacing:.26em;text-transform:uppercase;font-size:13px;font-weight:600}
+.cap-num::before{content:"";width:38px;height:1px;background:var(--ouro)}
+.cap-tit{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(46px,7.4vw,108px);line-height:.96;margin-top:14px;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.cap-tit em{font-style:italic;color:var(--ouro-claro)}
+
+.cine-prog{position:absolute;right:max(22px,calc((100vw - 1160px)/2 + 22px));top:50%;transform:translateY(-50%);list-style:none;display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+.cine-prog li{display:flex;align-items:center;gap:10px;color:rgba(246,239,228,.55);font:600 11px Inter,sans-serif;letter-spacing:.16em;transition:color .4s}
+.cine-prog li::after{content:"";width:18px;height:1px;background:currentColor;transition:width .5s var(--ease),background .4s}
+.cine-prog li.on{color:var(--ouro-luz)}
+.cine-prog li.on::after{width:44px;background:var(--ouro-luz)}
+.cine-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.cine-hint span{width:1px;height:30px;background:linear-gradient(var(--ouro-luz),transparent);animation:hint 1.8s ease-in-out infinite}
+
+/* ---------- Recado do Papai Noel (celular) ---------- */
+.recado{position:relative;z-index:5;padding:110px 0;color:var(--creme);
+  background:radial-gradient(1000px 600px at 75% 30%,#A3283A 0%,var(--vinho) 40%,var(--vinho-esc) 78%,var(--vinho-noite) 100%)}
+.recado-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.recado h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(40px,5.4vw,68px);line-height:1;margin:12px 0 18px}
+.recado h2 em{font-style:italic;color:var(--ouro-claro)}
+.recado p{font-size:18px;color:#F3E6D6;max-width:28em}
+.phone{position:relative;justify-self:center;width:min(310px,72vw);aspect-ratio:9/18.6;border-radius:46px;padding:10px;
+  background:linear-gradient(145deg,#2A1418,#0E0507);box-shadow:0 0 0 1.5px var(--ouro),0 40px 90px rgba(0,0,0,.55),0 0 80px rgba(201,162,74,.18)}
+.phone-tela{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#000}
+.phone-tela video{width:100%;height:100%;object-fit:cover}
+.phone-notch{position:absolute;left:50%;top:20px;transform:translateX(-50%);width:84px;height:22px;border-radius:99px;background:#0E0507}
+.phone .som{opacity:1;transform:none;pointer-events:auto;right:12px;bottom:14px}
+
+/* ---------- Ajustes de ordem ---------- */
+.produtos{z-index:5}
+.faixa{padding:90px 0 110px}
+footer{padding-bottom:96px}
+
+@media (max-width:880px){
+  .cine-vinheta{background:linear-gradient(180deg,rgba(18,7,11,.6) 0%,transparent 20%,transparent 45%,rgba(18,7,11,.88) 100%)}
+  .cap{left:22px;right:22px;bottom:17vh}
+  .cap-tit{font-size:clamp(42px,12.5vw,64px)}
+  .cap-num{font-size:11px}
+  .cine-prog{right:14px;gap:12px}
+  .cine-prog li span{display:none}
+  .cine-prog li::after{width:10px}
+  .cine-prog li.on::after{width:24px}
+  .recado{padding:76px 0}
+  .recado-grid{grid-template-columns:1fr;gap:38px;text-align:center}
+  .recado p{margin:0 auto;font-size:16px}
+  .recado .selos{justify-content:center}
+  .recado .phone{order:-1}
+}
+@media (prefers-reduced-motion:reduce){ .cine-hint span{animation:none} }
+
+/* Capítulo 05: não cobre o nome na caixa */
+.cap[data-cap="4"]{max-width:min(430px,32vw)}
+.cap[data-cap="4"] .cap-tit{font-size:clamp(40px,5.2vw,76px)}
+@media (max-width:880px){
+  .cap[data-cap="4"]{max-width:none;bottom:5vh}
+  .cap[data-cap="4"] .cap-tit{font-size:clamp(32px,9.6vw,46px);margin-top:8px}
+}

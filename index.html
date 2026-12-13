@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lunela · O Natal começa aqui</title>
+<meta name="description" content="Lunela, chocolateria artesanal: bombons, trufas e kit presente feitos à mão. Frete grátis no Natal. Peça até o dia 22 pra chegar antes do Natal.">
+<meta name="theme-color" content="#3A0B13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/cinema.css">
+</head>
+<body>
+
+<!-- Carregamento -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <span class="loader-marca">LUNELA</span>
+  <div class="loader-pct"><b id="pct">0</b><i>%</i></div>
+  <div class="loader-line"><span id="pctBar"></span></div>
+  <p class="loader-sub">Preparando o chocolate...</p>
+</div>
+
+<canvas id="neve" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#topo" data-scroll-to>LUNELA</a>
+    <a class="btn btn-wa sm wa" href="#" data-msg="Olá! Quero fazer um pedido de Natal na Lunela."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir no WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- Hero: filme controlado pelo scroll -->
+  <section class="cine" id="cine">
+    <canvas id="filme" aria-label="Filme da Lunela: da vitrine até a caixa de bombons nas mãos do Papai Noel"></canvas>
+    <div class="cine-vinheta" aria-hidden="true"></div>
+
+    <div class="caps">
+      <article class="cap" data-cap="0">
+        <span class="cap-num">01 · A vitrine</span>
+        <h1 class="cap-tit">O Natal começa <em>aqui.</em></h1>
+      </article>
+      <article class="cap" data-cap="1">
+        <span class="cap-num">02 · O cacau</span>
+        <h2 class="cap-tit">Chocolate de <em>verdade.</em></h2>
+      </article>
+      <article class="cap" data-cap="2">
+        <span class="cap-num">03 · Feito à mão</span>
+        <h2 class="cap-tit">Um por <em>um.</em></h2>
+      </article>
+      <article class="cap" data-cap="3">
+        <span class="cap-num">04 · O presente</span>
+        <h2 class="cap-tit">Pronto pra <em>árvore.</em></h2>
+      </article>
+      <article class="cap" data-cap="4">
+        <span class="cap-num">05 · Papai Noel</span>
+        <h2 class="cap-tit">O preferido do Papai <em>Noel.</em></h2>
+      </article>
+    </div>
+
+    <ol class="cine-prog" aria-hidden="true">
+      <li class="on"><span>01</span></li><li><span>02</span></li><li><span>03</span></li><li><span>04</span></li><li><span>05</span></li>
+    </ol>
+    <div class="cine-hint" aria-hidden="true"><span></span>Role pra entrar</div>
+  </section>
+
+  <!-- Vídeo do Papai Noel no celular -->
+  <section class="recado" id="recado">
+    <div class="wrap recado-grid">
+      <div class="recado-txt">
+        <span class="eyebrow" data-reveal>Direto da nossa cozinha</span>
+        <h2 data-reveal>O recado do Papai <em>Noel</em></h2>
+        <p data-reveal>Ele provou, aprovou e veio contar a promoção de Natal da Lunela. Aperta o som e ouve.</p>
+        <div class="selos" data-reveal>
+          <span class="selo">Frete grátis no Natal</span>
+          <span class="selo">Peça até o dia 22</span>
+          <span class="selo">Feito à mão</span>
+        </div>
+        <div data-reveal><a class="btn btn-wa wa pulse" href="#" data-msg="Olá! Quero fazer um pedido de Natal na Lunela."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Fazer meu pedido</a></div>
+      </div>
+      <div class="phone" id="phone">
+        <div class="phone-tela">
+          <video id="noelVideo" src="assets/video.mp4" poster="assets/noel.jpg" muted loop playsinline preload="none"></video>
+          <button class="som" id="somBtn" type="button" aria-pressed="false">
+            <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7Z"/></svg>
+            <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4ZM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
+            <span class="som-txt">Ligar som</span>
+          </button>
+        </div>
+        <span class="phone-notch" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section class="produtos" id="presentes">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="eyebrow escuro" data-reveal>Feitos à mão, um por um</span>
+        <h2 data-reveal>Presentes de Natal</h2>
+        <p data-reveal>Frete grátis em todos os presentes até o Natal.</p>
+      </div>
+    </div>
+    <div class="carrossel" id="carrossel">
+      <div class="grid" id="grid">
+        <article class="card">
+          <div class="card-in">
+            <div class="card-img"><img src="assets/bombons.jpg" alt="Caixa de bombons Lunela, vermelha com fita dourada" loading="lazy" draggable="false"></div>
+            <div class="info">
+              <span class="tag">Mais pedido</span>
+              <h3>Caixa de Bombons</h3>
+              <p class="desc">12 bombons recheados, feitos à mão: avelã, caramelo salgado, maracujá e chocolate 70%.</p>
+              <div class="preco">R$ 89,90 <small>12 unidades</small></div>
+              <a class="btn btn-wa wa" href="#" data-msg="Olá! Quero a Caixa de Bombons Lunela (R$ 89,90)."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir pelo WhatsApp</a>
+            </div>
+            <span class="brilho" aria-hidden="true"></span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-in">
+            <div class="card-img"><img src="assets/trufas.jpg" alt="Caixa redonda de trufas Lunela, verde com fita dourada" loading="lazy" draggable="false"></div>
+            <div class="info">
+              <h3>Caixa de Trufas</h3>
+              <p class="desc">9 trufas cremosas polvilhadas com cacau, em caixa redonda pronta pra presente.</p>
+              <div class="preco">R$ 74,90 <small>9 unidades</small></div>
+              <a class="btn btn-wa wa" href="#" data-msg="Olá! Quero a Caixa de Trufas Lunela (R$ 74,90)."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir pelo WhatsApp</a>
+            </div>
+            <span class="brilho" aria-hidden="true"></span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-in">
+            <div class="card-img"><img src="assets/kit.jpg" alt="Kit presente Lunela com bombons, trufas e duas barras" loading="lazy" draggable="false"></div>
+            <div class="info">
+              <span class="tag">Presente completo</span>
+              <h3>Kit Presente</h3>
+              <p class="desc">6 bombons, 6 trufas e 2 barras de chocolate artesanal numa caixa creme com laço vermelho.</p>
+              <div class="preco">R$ 159,90 <small>14 itens</small></div>
+              <a class="btn btn-wa wa" href="#" data-msg="Olá! Quero o Kit Presente Lunela (R$ 159,90)."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir pelo WhatsApp</a>
+            </div>
+            <span class="brilho" aria-hidden="true"></span>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  </section>
+
+  <!-- Contagem -->
+  <section class="contagem" aria-label="Contagem regressiva até o Natal">
+    <div class="wrap contagem-grid">
+      <div class="contagem-txt">
+        <h2 id="cont-titulo" data-reveal>Faltam poucos dias pro Natal</h2>
+        <small data-reveal>Pedidos até 22 de dezembro chegam antes da ceia.</small>
+      </div>
+      <div class="relogio" id="relogio">
+        <div class="unid" data-unit="d"><div class="digits"></div><span>dias</span></div>
+        <i class="sep">:</i>
+        <div class="unid" data-unit="h"><div class="digits"></div><span>horas</span></div>
+        <i class="sep">:</i>
+        <div class="unid" data-unit="m"><div class="digits"></div><span>min</span></div>
+        <i class="sep">:</i>
+        <div class="unid" data-unit="s"><div class="digits"></div><span>seg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada final -->
+  <section class="faixa">
+    <div class="wrap">
+      <div class="box">
+        <h2 data-reveal>Peça até o dia 22 pra chegar antes do Natal</h2>
+        <p data-reveal>Escolha o presente, mande uma mensagem e a gente embrulha e entrega com frete grátis.</p>
+        <div data-reveal><a class="btn btn-wa wa pulse" href="#" data-msg="Olá! Quero fazer um pedido de Natal na Lunela."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Fazer pedido pelo WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="logo">LUNELA</span>
+  Chocolateria artesanal · Marca fictícia criada para demonstração
+</footer>
+
+<a class="btn btn-wa flutuante wa pulse" href="#" data-msg="Olá! Quero fazer um pedido de Natal na Lunela." aria-label="Pedir pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></symbol>
+</svg>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/frames.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
